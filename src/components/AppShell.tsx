@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/lib/db";
+import { FournisseurActions } from "./Actions";
 import { BottomNav } from "./BottomNav";
 
 const BIENVENUE = "/bienvenue";
@@ -29,6 +30,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   if (reglages === undefined || mauvaisePage) return null;
 
   return (
+    <FournisseurActions>
     <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col">
       <main
         className="flex flex-1 flex-col px-4 pt-[max(env(safe-area-inset-top),16px)]"
@@ -38,5 +40,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       </main>
       {!surBienvenue && <BottomNav />}
     </div>
+    </FournisseurActions>
   );
 }

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useActions } from "./Actions";
 import { ChartNoAxesColumn, House, Plus, Settings, Wallet, type LucideIcon } from "lucide-react";
 
 interface Onglet {
@@ -41,6 +42,7 @@ function LienOnglet({ onglet, actif }: { onglet: Onglet; actif: boolean }) {
 
 export function BottomNav() {
   const pathname = usePathname();
+  const { ouvrirAjout } = useActions();
 
   return (
     <nav
@@ -53,9 +55,9 @@ export function BottomNav() {
           <LienOnglet key={o.href} onglet={o} actif={estActif(pathname, o.href)} />
         ))}
         <div className="flex flex-1 justify-center">
-          {/* La feuille « Nouvelle dépense » arrive à l'étape 3. */}
           <button
             type="button"
+            onClick={ouvrirAjout}
             aria-label="Ajouter une dépense"
             className="-mt-8 flex h-[58px] w-[58px] items-center justify-center rounded-full border-4 border-surface bg-accent text-white shadow-[0_10px_24px_rgba(47,60,244,.38)] transition-transform active:scale-95"
           >

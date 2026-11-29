@@ -85,6 +85,22 @@
   }
 }
 
+@theme {
+  --animate-monte: monte 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-fondu: fondu 0.22s ease;
+  @keyframes monte {
+    from {
+      transform: translateY(60px);
+      opacity: 0;
+    }
+  }
+  @keyframes fondu {
+    from {
+      opacity: 0;
+    }
+  }
+}
+
 @theme inline {
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --color-bg: var(--bg);
