@@ -207,7 +207,7 @@ export default function Accueil() {
       </div>
 
       {statut === "passe" && (
-        <Link href="/bilan/" className={classesBouton.principal}>
+        <Link href={`/bilan/?mois=${mois}`} className={classesBouton.principal}>
           Voir le bilan de {nomMois}
         </Link>
       )}

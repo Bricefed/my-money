@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowRight, ChevronRight, FileText, Lock, Pencil, TriangleExclamationPoint, Wallet } from "lucide-react";
+import { RestaurerSauvegarde } from "@/components/RestaurerSauvegarde";
 import { Bulle, ChampMontant, EnTete, PiedCollant, classesBouton } from "@/components/ui";
 import { ErreurFichier, importerDepart, lireDepart, regleActive, type FichierDepart } from "@/lib/depart";
 import { EXEMPLE_DEPART } from "@/lib/exemple-depart";
@@ -102,6 +103,8 @@ export default function Bienvenue() {
         </span>
         <ChevronRight size={18} className="text-muted" aria-hidden="true" />
       </Link>
+
+      <RestaurerSauvegarde libelle="J'ai une sauvegarde" className={`${classesBouton.lien} gap-1.5 self-center`} />
 
       <p className="flex items-start gap-2.5 px-1 pt-1.5 text-[12.5px] leading-normal text-muted">
         <Lock size={18} strokeWidth={1.75} className="mt-px flex-none" aria-hidden="true" />

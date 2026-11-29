@@ -4,6 +4,7 @@ import { useEffect } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "@/lib/db";
+import { appliquerTheme } from "@/lib/theme";
 import { FournisseurActions } from "./Actions";
 import { BottomNav } from "./BottomNav";
 
@@ -22,6 +23,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const installee = !!reglages?.installeeLe;
   const surBienvenue = pathname.startsWith(BIENVENUE);
   const mauvaisePage = reglages !== undefined && installee === surBienvenue;
+
+  const theme = reglages?.theme ?? "systeme";
+  useEffect(() => {
+    if (reglages !== undefined) appliquerTheme(theme);
+  }, [reglages, theme]);
 
   useEffect(() => {
     if (mauvaisePage) router.replace(installee ? "/" : `${BIENVENUE}/`);
