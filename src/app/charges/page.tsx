@@ -16,28 +16,49 @@ import {
   supprimerChargeFixe,
   totalCharges,
 } from "@/lib/budget";
-import { libelleMois, moisCourant } from "@/lib/dates";
-import { db, type ChargeFixe } from "@/lib/db";
+import { dateCourte, libelleMois, moisCourant } from "@/lib/dates";
+import { db, type Centimes, type ChargeFixe, type DateISO } from "@/lib/db";
 import { iconeCharge } from "@/lib/icones";
 import { euros, lireMontant, montantPourSaisie } from "@/lib/money";
 import { motCleDepuisNom } from "@/lib/texte";
 
 const NOUVELLE = "__nouvelle__";
 
+/** Ce que le relevé importé dit d'une charge ce mois-ci. */
+interface Passage {
+  preleve: Centimes;
+  derniere: DateISO;
+}
+
 export default function Charges() {
   const donnees = useLiveQuery(async () => {
-    const [charges, marge, reglages] = await Promise.all([
+    const mois = moisCourant();
+    const [charges, marge, reglages, importees] = await Promise.all([
       db.chargesFixes.orderBy("jour").toArray(),
       margeVariable(),
       db.reglages.get("app"),
+      db.importees.where("mois").equals(mois).toArray(),
     ]);
-    return { charges, marge, dejaImporte: !!reglages?.dernierImport };
+    // Total prélevé par charge ce mois-ci (une charge peut passer en plusieurs fois).
+    const passages = new Map<string, Passage>();
+    for (const i of importees) {
+      if (i.type !== "charge" || !i.chargeId) continue;
+      const p = passages.get(i.chargeId);
+      passages.set(i.chargeId, {
+        preleve: (p?.preleve ?? 0) - i.montant,
+        derniere: p && p.derniere > i.date ? p.derniere : i.date,
+      });
+    }
+    return { charges, marge, dernierImport: reglages?.dernierImport, passages, importCeMois: importees.length > 0 };
   }, []);
   const [enEdition, setEnEdition] = useState<string | null>(null);
 
   if (!donnees) return null;
-  const { charges, marge, dejaImporte } = donnees;
+  const { charges, marge, dernierImport, passages, importCeMois } = donnees;
   const total = totalCharges(charges);
+  const passees = charges.filter((c) => passages.get(c.id)?.preleve === c.montant).length;
+  const differentes = charges.filter((c) => passages.has(c.id) && passages.get(c.id)!.preleve !== c.montant).length;
+  const enAttente = charges.length - passees - differentes;
 
   return (
     <section className="flex flex-col gap-3.5">
@@ -51,9 +72,25 @@ export default function Charges() {
         <p className="num mt-1 text-[13px] text-muted">
           {euros(total)} de charges + {euros(marge)} de marge variable
         </p>
+        {importCeMois && dernierImport && (
+          <>
+            <div className="mt-3 flex flex-wrap gap-1.5">
+              <Pastille niveau="ok">
+                {passees} passée{passees > 1 ? "s" : ""}
+              </Pastille>
+              {differentes > 0 && (
+                <Pastille niveau="warn">
+                  {differentes} montant{differentes > 1 ? "s" : ""} différent{differentes > 1 ? "s" : ""}
+                </Pastille>
+              )}
+              <Pastille niveau="neutre">{enAttente} en attente</Pastille>
+            </div>
+            <p className="mt-2 text-[12.5px] text-muted">D&apos;après le relevé importé le {dateCourte(dernierImport)}</p>
+          </>
+        )}
       </div>
 
-      {!dejaImporte && (
+      {!importCeMois && (
         <div className="flex items-center gap-3 rounded-[22px] bg-info-soft py-3 pr-2 pl-3.5">
           <span className="flex h-6 w-6 flex-none items-center justify-center rounded-full bg-accent text-white">
             <Info size={15} strokeWidth={2.4} aria-hidden="true" />
@@ -74,7 +111,7 @@ export default function Charges() {
             enEdition === c.id ? (
               <FormulaireCharge key={c.id} charge={c} onFermer={() => setEnEdition(null)} />
             ) : (
-              <LigneCharge key={c.id} charge={c} onModifier={() => setEnEdition(c.id)} />
+              <LigneCharge key={c.id} charge={c} passage={passages.get(c.id)} onModifier={() => setEnEdition(c.id)} />
             ),
           )}
           {enEdition === NOUVELLE && <FormulaireCharge onFermer={() => setEnEdition(null)} />}
@@ -105,7 +142,12 @@ export default function Charges() {
   );
 }
 
-function LigneCharge({ charge: c, onModifier }: { charge: ChargeFixe; onModifier: () => void }) {
+function Pastille({ niveau, children }: { niveau: "ok" | "warn" | "neutre"; children: React.ReactNode }) {
+  const styles = { ok: "bg-ok-soft text-ok-text", warn: "bg-warn-soft text-warn-text", neutre: "bg-surface2 text-muted" }[niveau];
+  return <span className={`inline-flex items-center rounded-full px-2 py-[3px] text-xs font-semibold whitespace-nowrap ${styles}`}>{children}</span>;
+}
+
+function LigneCharge({ charge: c, passage, onModifier }: { charge: ChargeFixe; passage?: Passage; onModifier: () => void }) {
   const { Icone, couleur } = iconeCharge(c.nom);
   return (
     <button
@@ -121,6 +163,12 @@ function LigneCharge({ charge: c, onModifier }: { charge: ChargeFixe; onModifier
           <Calendar size={14} aria-hidden="true" />
           Le {c.jour} du mois
         </span>
+        {passage &&
+          (passage.preleve === c.montant ? (
+            <Pastille niveau="ok">Passée le {dateCourte(passage.derniere)}</Pastille>
+          ) : (
+            <Pastille niveau="warn">Montant différent · {euros(passage.preleve)} prélevés</Pastille>
+          ))}
       </span>
       <span className="num text-[14.5px] font-semibold">{euros(c.montant)}</span>
     </button>

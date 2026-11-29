@@ -63,6 +63,24 @@ export interface Transfert {
   date: DateISO;
 }
 
+/**
+ * Opération de relevé déjà traitée, pour ne pas la reproposer à l'import suivant
+ * et pour afficher le statut des prélèvements dans Charges fixes.
+ */
+export interface OperationImportee {
+  /** Identifiant stable : date|montant signé|libellé|rang (voir lib/releve.ts). */
+  ref: string;
+  mois: Mois;
+  date: DateISO;
+  /** Centimes, négatif pour un débit. */
+  montant: Centimes;
+  libelle: string;
+  type: "depense" | "refusee" | "saisie" | "charge" | "entree";
+  depenseId?: number;
+  chargeId?: string;
+  importeLe: DateISO;
+}
+
 export type Theme = "systeme" | "clair" | "sombre";
 
 /** Une seule ligne, clé « app ». */
@@ -85,6 +103,7 @@ export const db = new Dexie("my-money") as Dexie & {
   regles: EntityTable<Regle, "id">;
   transferts: EntityTable<Transfert, "id">;
   reglages: EntityTable<Reglages, "cle">;
+  importees: EntityTable<OperationImportee, "ref">;
 };
 
 // Seuls les champs indexés sont listés ; les autres sont stockés librement.
@@ -96,6 +115,10 @@ db.version(1).stores({
   regles: "++id, motCle, cible",
   transferts: "++id, mois",
   reglages: "cle",
+});
+// Version 2 (étape 5) : mémoire des opérations de relevé déjà traitées.
+db.version(2).stores({
+  importees: "ref, mois, type, chargeId",
 });
 
 export const REGLAGES_DEFAUT: Reglages = { cle: "app", theme: "systeme" };
