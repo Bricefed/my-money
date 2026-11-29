@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { chemin } from "@/lib/chemin";
 import { demanderStockagePersistant } from "@/lib/db";
 
 /** Enregistre le service worker (build de production uniquement) pour le hors ligne. */
@@ -13,7 +14,7 @@ export function RegisterServiceWorker() {
       void navigator.serviceWorker.getRegistrations().then((regs) => regs.forEach((r) => r.unregister()));
       return;
     }
-    navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch((err) => {
+    navigator.serviceWorker.register(chemin("/sw.js"), { scope: chemin("/") }).catch((err) => {
       console.error("Service worker non enregistré :", err);
     });
   }, []);

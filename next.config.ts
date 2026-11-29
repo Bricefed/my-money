@@ -13,6 +13,8 @@ const ipsDuMac = Object.values(networkInterfaces())
 // (voir scripts/build-sw.mjs).
 const nextConfig: NextConfig = {
   output: "export",
+  // Sous-dossier de mise en ligne (« /my-money » sur GitHub Pages), vide en local.
+  basePath: process.env.NEXT_PUBLIC_BASE_PATH || undefined,
   // `/budget/` → `out/budget/index.html` : fonctionne sur n'importe quel hébergement statique.
   trailingSlash: true,
   images: { unoptimized: true },

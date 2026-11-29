@@ -13,6 +13,18 @@ toutes les données restent dans IndexedDB sur l'appareil.
 | `npm run preview` | Sert `out/` sur le port 3000 (test du hors ligne) |
 | `npm run icons` | Régénère les icônes de `public/icons/` |
 
+## Mise en ligne
+
+Chaque envoi sur `main` publie l'app sur **https://bricefed.github.io/my-money/**
+(GitHub Actions, `.github/workflows/deploy.yml`). Seul le code est publié :
+les données restent dans le navigateur de chaque appareil.
+
+Tester en local comme sur GitHub Pages :
+
+```bash
+NEXT_PUBLIC_BASE_PATH=/my-money npm run build && NEXT_PUBLIC_BASE_PATH=/my-money npm run preview
+```
+
 ## Organisation
 
 - `src/app/` : écrans (App Router, export statique, `trailingSlash`)

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Inter } from "next/font/google";
 import { AppShell } from "@/components/AppShell";
 import { RegisterServiceWorker } from "@/components/RegisterServiceWorker";
+import { chemin } from "@/lib/chemin";
 import "./globals.css";
 
 // La police est téléchargée une fois au build puis servie par l'app elle-même :
@@ -12,13 +13,13 @@ export const metadata: Metadata = {
   title: "My Money",
   description: "Budget personnel par enveloppes. Tes données restent sur ton appareil.",
   applicationName: "My Money",
-  manifest: "/manifest.webmanifest",
+  manifest: chemin("/manifest.webmanifest"),
   icons: {
     icon: [
-      { url: "/icons/favicon-32.png", sizes: "32x32", type: "image/png" },
-      { url: "/icons/icon-192.png", sizes: "192x192", type: "image/png" },
+      { url: chemin("/icons/favicon-32.png"), sizes: "32x32", type: "image/png" },
+      { url: chemin("/icons/icon-192.png"), sizes: "192x192", type: "image/png" },
     ],
-    apple: "/icons/apple-touch-icon.png",
+    apple: chemin("/icons/apple-touch-icon.png"),
   },
   appleWebApp: { capable: true, title: "My Money", statusBarStyle: "default" },
   formatDetection: { telephone: false },

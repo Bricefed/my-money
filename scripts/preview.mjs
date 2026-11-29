@@ -1,5 +1,7 @@
 // Petit serveur statique pour tester le build (`out/`) sans dépendance.
 // Usage : npm run preview  →  http://localhost:3000 (et http://<ip-du-mac>:3000 sur le Wi-Fi)
+// Pour tester comme GitHub Pages : NEXT_PUBLIC_BASE_PATH=/my-money npm run build, puis
+// NEXT_PUBLIC_BASE_PATH=/my-money npm run preview  →  http://localhost:3000/my-money/
 import { createServer } from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { networkInterfaces } from "node:os";
@@ -7,6 +9,7 @@ import { extname, join, normalize } from "node:path";
 
 const ROOT = "out";
 const PORT = Number(process.env.PORT) || 3000;
+const BASE = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const TYPES = {
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
@@ -21,7 +24,14 @@ const TYPES = {
 };
 
 createServer(async (req, res) => {
-  const url = decodeURIComponent(new URL(req.url ?? "/", "http://x").pathname);
+  let url = decodeURIComponent(new URL(req.url ?? "/", "http://x").pathname);
+  if (BASE) {
+    if (!url.startsWith(`${BASE}/`)) {
+      res.writeHead(302, { Location: `${BASE}/` }).end();
+      return;
+    }
+    url = url.slice(BASE.length);
+  }
   let file = join(ROOT, normalize(url).replace(/^(\.\.[/\\])+/, ""));
   try {
     if ((await stat(file)).isDirectory()) file = join(file, "index.html");
@@ -43,5 +53,5 @@ createServer(async (req, res) => {
     .flat()
     .filter((i) => i && i.family === "IPv4" && !i.internal)
     .map((i) => `http://${i.address}:${PORT}`);
-  console.log(`My Money (build) → http://localhost:${PORT}  ${ips.join("  ")}`);
+  console.log(`My Money (build) → http://localhost:${PORT}${BASE}/  ${ips.map((ip) => ip + BASE + "/").join("  ")}`);
 });
