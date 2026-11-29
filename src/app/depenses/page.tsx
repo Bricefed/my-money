@@ -5,11 +5,12 @@ import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import { useLiveQuery } from "dexie-react-hooks";
-import { ChevronLeft, Upload } from "lucide-react";
+import { ArrowLeftRight, ChevronLeft, Upload } from "lucide-react";
 import { useActions } from "@/components/Actions";
 import { Barre } from "@/components/Barre";
+import { transfertPourDepassement } from "@/components/DeplacerArgent";
 import { Puce } from "@/components/Feuille";
-import { Bulle } from "@/components/ui";
+import { Bulle, classesBouton } from "@/components/ui";
 import { COULEURS_JAUGE, etatsEnveloppes, pourcent } from "@/lib/calculs";
 import { jourCourt, libelleMois, moisCourant } from "@/lib/dates";
 import { db, type Depense } from "@/lib/db";
@@ -29,7 +30,7 @@ export default function PageDepenses() {
 function ListeDepenses() {
   const parametres = useSearchParams();
   const [filtre, setFiltre] = useState<string | null>(parametres.get("enveloppe"));
-  const { ouvrirModification } = useActions();
+  const { ouvrirModification, ouvrirTransfert } = useActions();
   const mois = moisCourant();
 
   const donnees = useLiveQuery(async () => {
@@ -92,6 +93,20 @@ function ListeDepenses() {
               {pourcent(etatFiltre.ratio)} de {euros(etatFiltre.budget)} ·{" "}
               {etatFiltre.reste < 0 ? `dépassement de ${euros(-etatFiltre.reste)}` : `${euros(etatFiltre.reste)} restants`}
             </p>
+            <button
+              type="button"
+              onClick={() =>
+                ouvrirTransfert(
+                  etatFiltre.reste < 0
+                    ? transfertPourDepassement(etats, etatFiltre.enveloppe.id)
+                    : { depuis: etatFiltre.enveloppe.id, vers: etats.find((e) => e.reste < 0 && e !== etatFiltre)?.enveloppe.id },
+                )
+              }
+              className={`${classesBouton.secondaire} mt-3 min-h-[42px]! text-sm!`}
+            >
+              <ArrowLeftRight size={18} aria-hidden="true" />
+              Déplacer de l&apos;argent
+            </button>
           </>
         ) : (
           total > 0 && <Repartition etats={etats.filter((e) => e.depense > 0)} total={total} />

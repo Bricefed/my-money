@@ -14,6 +14,7 @@ import {
   changerBudget,
   changerIcone,
   enregistrerRevenu,
+  margeVariable,
   renommerEnveloppe,
   revenuDuMois,
   supprimerEnveloppe,
@@ -28,24 +29,28 @@ const PAS_CURSEUR = 500; // 5 €
 export function EditeurBudget({
   mois,
   lienCharges,
+  avantEnveloppes,
   pied,
 }: {
   mois: Mois;
   lienCharges: string;
+  /** Contenu affiché juste avant la liste des enveloppes (ex. « Reprendre le budget du mois dernier »). */
+  avantEnveloppes?: React.ReactNode;
   /** Contenu affiché sous les enveloppes, selon ce qui reste à répartir. */
   pied?: (nonReparti: Centimes) => React.ReactNode;
 }) {
   const donnees = useLiveQuery(async () => {
-    const [enveloppes, charges, revenu] = await Promise.all([
+    const [enveloppes, charges, revenu, marge] = await Promise.all([
       db.enveloppes.orderBy("ordre").toArray(),
       db.chargesFixes.toArray(),
       revenuDuMois(mois),
+      margeVariable(),
     ]);
-    return { enveloppes, nbCharges: charges.length, charges: totalCharges(charges), revenu };
+    return { enveloppes, nbCharges: charges.length, charges: totalCharges(charges) + marge, marge, revenu };
   }, [mois]);
 
   if (!donnees) return null;
-  const { enveloppes, charges, nbCharges, revenu } = donnees;
+  const { enveloppes, charges, nbCharges, marge, revenu } = donnees;
   const aRepartir = revenu.total - charges;
   const reparti = enveloppes.reduce((s, e) => s + budgetDe(e, mois), 0);
   const nonReparti = aRepartir - reparti;
@@ -65,6 +70,7 @@ export function EditeurBudget({
             <span className="block text-[14.5px] font-semibold">Charges fixes</span>
             <span className="block text-[12.5px] text-muted">
               {nbCharges} prélèvement{nbCharges > 1 ? "s" : ""}
+              {marge > 0 && ` + ${euros(marge)} de variable`}
             </span>
           </span>
           <span className="num text-[14.5px] font-semibold">− {euros(charges)}</span>
@@ -84,6 +90,8 @@ export function EditeurBudget({
           {enveloppes.length} enveloppe{enveloppes.length > 1 ? "s" : ""} · {euros(reparti)}
         </span>
       </div>
+
+      {avantEnveloppes}
 
       <div className="flex flex-col gap-2.5">
         {enveloppes.map((e) => (

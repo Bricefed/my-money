@@ -72,6 +72,8 @@ export interface Reglages {
   installeeLe?: DateISO;
   dernierImport?: DateISO;
   derniereSauvegarde?: DateISO;
+  /** Marge pour les charges variables, ajoutée aux charges fixes (centimes). */
+  margeVariable?: Centimes;
   theme: Theme;
 }
 

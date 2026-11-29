@@ -6,6 +6,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
 import { Check } from "lucide-react";
 import type { Depense } from "@/lib/db";
 import { AjoutDepense } from "./AjoutDepense";
+import { DeplacerArgent, type OptionsTransfert } from "./DeplacerArgent";
 import { ModifierDepense } from "./ModifierDepense";
 
 interface Message {
@@ -16,6 +17,7 @@ interface Message {
 interface Actions {
   ouvrirAjout: () => void;
   ouvrirModification: (d: Depense) => void;
+  ouvrirTransfert: (options?: OptionsTransfert) => void;
   confirmer: (texte: string, annuler?: () => void) => void;
 }
 
@@ -30,6 +32,7 @@ export function useActions(): Actions {
 export function FournisseurActions({ children }: { children: React.ReactNode }) {
   const [ajout, setAjout] = useState(false);
   const [modif, setModif] = useState<Depense | null>(null);
+  const [transfert, setTransfert] = useState<OptionsTransfert | null>(null);
   const [message, setMessage] = useState<Message | null>(null);
   const minuteur = useRef<ReturnType<typeof setTimeout>>(undefined);
 
@@ -43,12 +46,15 @@ export function FournisseurActions({ children }: { children: React.ReactNode }) 
   const ouvrirAjout = useCallback(() => setAjout(true), []);
   const fermerAjout = useCallback(() => setAjout(false), []);
   const fermerModif = useCallback(() => setModif(null), []);
+  const ouvrirTransfert = useCallback((options: OptionsTransfert = {}) => setTransfert(options), []);
+  const fermerTransfert = useCallback(() => setTransfert(null), []);
 
   return (
-    <Contexte.Provider value={{ ouvrirAjout, ouvrirModification: setModif, confirmer }}>
+    <Contexte.Provider value={{ ouvrirAjout, ouvrirModification: setModif, ouvrirTransfert, confirmer }}>
       {children}
       {ajout && <AjoutDepense onFermer={fermerAjout} />}
       {modif && <ModifierDepense key={modif.id} depense={modif} onFermer={fermerModif} />}
+      {transfert && <DeplacerArgent options={transfert} onFermer={fermerTransfert} />}
       {message && (
         <div
           role="status"

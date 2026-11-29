@@ -5,6 +5,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useLiveQuery } from "dexie-react-hooks";
 import {
+  ArrowLeftRight,
   Calendar,
   ChevronLeft,
   ChevronRight,
@@ -18,7 +19,9 @@ import {
   Wallet,
   X,
 } from "lucide-react";
+import { useActions } from "@/components/Actions";
 import { Barre } from "@/components/Barre";
+import { transfertPourDepassement } from "@/components/DeplacerArgent";
 import { Bulle, classesBouton } from "@/components/ui";
 import {
   COULEURS_JAUGE,
@@ -52,6 +55,7 @@ export default function Accueil() {
   const [mois, setMois] = useState<Mois>(moisEnCours);
   const [masquer, setMasquer] = useState(lireMasquer);
   const [alerteMasquee, setAlerteMasquee] = useState(false);
+  const { ouvrirTransfert } = useActions();
 
   const donnees = useLiveQuery(async () => {
     const [enveloppes, depenses, charges, reglages, premiere] = await Promise.all([
@@ -212,7 +216,7 @@ export default function Accueil() {
           <div className="card p-4 text-sm leading-normal text-muted">
             Prépare-le dès maintenant en reprenant les enveloppes de ce mois, puis ajuste ce qui change.
           </div>
-          <Link href="/budget/" className={classesBouton.principal}>
+          <Link href={`/budget/?mois=${mois}`} className={classesBouton.principal}>
             Préparer {nomMois}
           </Link>
         </>
@@ -220,6 +224,18 @@ export default function Accueil() {
 
       {statut === "en cours" && (
         <>
+          {totalBudget === 0 && (
+            <div className="card flex flex-col gap-3 p-4">
+              <p className="text-sm leading-normal">
+                <strong className="block font-semibold">Ton budget de {nomMois} n&apos;est pas encore prêt.</strong>
+                <span className="text-muted">Reprends les montants du mois dernier ou répartis ton reste dans tes enveloppes.</span>
+              </p>
+              <Link href="/budget/" className={classesBouton.principal}>
+                Préparer mon budget
+              </Link>
+            </div>
+          )}
+
           {rappelImport && (
             <div role="status" className="card flex items-center gap-2.5 py-2 pr-2 pl-3.5 shadow-none!">
               <RefreshCw size={18} className="flex-none text-muted" aria-hidden="true" />
@@ -251,6 +267,14 @@ export default function Accueil() {
                     ? "Tu peux reprendre ce montant sur une autre enveloppe."
                     : depassements.map((d) => `${d.enveloppe.nom} (${euros(-d.reste)})`).join(", ") + "."}
                 </p>
+                <button
+                  type="button"
+                  onClick={() => ouvrirTransfert(transfertPourDepassement(etats))}
+                  className="inline-flex min-h-9 items-center gap-1.5 text-sm font-semibold text-over-text"
+                >
+                  <ArrowLeftRight size={15} aria-hidden="true" />
+                  Déplacer de l&apos;argent
+                </button>
               </div>
               <button
                 type="button"
