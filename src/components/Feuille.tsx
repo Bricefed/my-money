@@ -4,15 +4,7 @@ import { useEffect } from "react";
 import { X } from "lucide-react";
 
 /** Feuille qui monte du bas de l'écran (ajout, modification…). Échap ou toucher le fond la ferme. */
-export function Feuille({
-  titre,
-  onFermer,
-  children,
-}: {
-  titre: string;
-  onFermer: () => void;
-  children: React.ReactNode;
-}) {
+export function Feuille({ titre, onFermer, children }: { titre: string; onFermer: () => void; children: React.ReactNode }) {
   useEffect(() => {
     const touche = (e: KeyboardEvent) => e.key === "Escape" && onFermer();
     document.addEventListener("keydown", touche);
@@ -26,18 +18,12 @@ export function Feuille({
 
   return (
     <div className="fixed inset-0 z-40 flex flex-col justify-end">
-      <button
-        type="button"
-        aria-label="Fermer"
-        tabIndex={-1}
-        onClick={onFermer}
-        className="animate-fondu absolute inset-0 cursor-default bg-[var(--scrim)]"
-      />
+      <button type="button" aria-label="Fermer" tabIndex={-1} onClick={onFermer} className="animate-fondu absolute inset-0 cursor-default bg-[var(--scrim)]" />
       <div
         role="dialog"
         aria-modal="true"
         aria-label={titre}
-        className="animate-monte relative mx-auto flex max-h-[92dvh] w-full max-w-md flex-col gap-3 overflow-y-auto rounded-t-[28px] bg-bg px-5 pt-2.5"
+        className="animate-monte relative mx-auto flex max-h-[92dvh] w-full max-w-md flex-col gap-3 overflow-y-auto rounded-t-[28px] bg-card px-5 pt-2.5"
         style={{ paddingBottom: "max(env(safe-area-inset-bottom), 20px)" }}
       >
         <div aria-hidden="true" className="h-[5px] w-10 flex-none self-center rounded-full bg-line" />

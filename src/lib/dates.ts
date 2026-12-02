@@ -43,3 +43,13 @@ export function dateCourte(d: DateISO): string {
 export function dateLongue(d: DateISO): string {
   return enDate(d).toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
 }
+
+const majuscule = (t: string) => t.charAt(0).toUpperCase() + t.slice(1);
+
+/** « Aujourd'hui », « Hier », sinon « Lundi 30 novembre » (ou « 30 nov. » en version courte). */
+export function jourRelatif(d: DateISO, auj: DateISO, court = false): string {
+  const ecart = ecartJours(d, auj);
+  if (ecart === 0) return "Aujourd'hui";
+  if (ecart === 1) return "Hier";
+  return court ? dateCourte(d) : majuscule(dateLongue(d));
+}

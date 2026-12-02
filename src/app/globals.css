@@ -1,13 +1,14 @@
 @import "tailwindcss";
 
-/* Thème épuré : noir et blanc, un seul accent. Sombre selon le réglage du téléphone. */
+/* Thème épuré : fond gris clair, blocs blancs, un seul accent. Sombre selon le téléphone. */
 :root {
-  --bg: #ffffff;
-  --surface: #f5f5f7;
+  --bg: #f2f2f6;
+  --card: #ffffff;
+  --surface: #f2f2f6;
   --fg: #0d0d10;
   --muted: #6e6e76;
   --faint: #b4b4bb;
-  --line: #ececef;
+  --line: #e9e9ee;
   --accent: #2f3cf4;
   --over: #d92d20;
   --scrim: rgba(13, 13, 16, 0.4);
@@ -16,12 +17,13 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0b0b0d;
-    --surface: #17171b;
+    --bg: #000000;
+    --card: #17171a;
+    --surface: #26262b;
     --fg: #f4f4f6;
     --muted: #96969f;
     --faint: #4a4a52;
-    --line: #232328;
+    --line: #2a2a30;
     --accent: #6b75ff;
     --over: #f97066;
     --scrim: rgba(0, 0, 0, 0.6);
@@ -48,6 +50,7 @@
 @theme inline {
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --color-bg: var(--bg);
+  --color-card: var(--card);
   --color-surface: var(--surface);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
@@ -117,6 +120,27 @@ body {
   }
   .bouton:disabled {
     opacity: 0.3;
+  }
+
+  /* Bloc blanc qui regroupe un contenu */
+  .carte {
+    background: var(--card);
+    border-radius: 22px;
+  }
+
+  /* Titre de page */
+  .titre {
+    font-size: 30px;
+    line-height: 1.15;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+
+  /* Titre de section, au-dessus d'un bloc */
+  .titre-section {
+    font-size: 17px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
   }
 
   /* Petit libellé au-dessus d'une valeur */

@@ -17,7 +17,7 @@ export function BottomNav() {
   return (
     <nav
       aria-label="Navigation principale"
-      className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-bg/90 backdrop-blur-md"
+      className="fixed inset-x-0 bottom-0 z-20 border-t border-line bg-card/90 backdrop-blur-md"
       style={{ paddingBottom: "max(env(safe-area-inset-bottom), 8px)" }}
     >
       <div className="mx-auto flex h-[60px] max-w-md items-center px-2">
@@ -29,7 +29,7 @@ export function BottomNav() {
               href={href}
               aria-current={actif ? "page" : undefined}
               className={`flex min-h-[52px] flex-1 flex-col items-center justify-center gap-1 text-[11px] ${
-                actif ? "font-semibold text-fg" : "font-medium text-faint"
+                actif ? "font-semibold text-fg" : "font-medium text-muted"
               }`}
             >
               <Icone size={22} strokeWidth={actif ? 2 : 1.6} aria-hidden="true" />

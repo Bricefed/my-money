@@ -6,7 +6,11 @@ const format = new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EU
 export function GrosMontant({ centimes, className = "" }: { centimes: Centimes; className?: string }) {
   const parties = format.formatToParts(centimes / 100);
   const coupure = parties.findIndex((p) => p.type === "decimal");
-  const texte = (debut: number, fin?: number) => parties.slice(debut, fin).map((p) => p.value).join("");
+  const texte = (debut: number, fin?: number) =>
+    parties
+      .slice(debut, fin)
+      .map((p) => p.value)
+      .join("");
   return (
     <span className={`num font-semibold tracking-[-0.04em] ${className}`}>
       {texte(0, coupure)}

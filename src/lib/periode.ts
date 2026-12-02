@@ -54,3 +54,24 @@ export function disponible(paye: Centimes, frais: FraisFixe[], depenses: Depense
 export function budgetDuJour(dispo: Centimes, jours: number): Centimes {
   return Math.max(0, Math.floor(dispo / jours));
 }
+
+/** Une ligne d'historique : dépense ou prélèvement d'un frais fixe. */
+export interface Operation {
+  cle: string;
+  date: DateISO;
+  libelle: string;
+  montant: Centimes;
+  depense?: Depense;
+  frais?: FraisFixe;
+}
+
+export const operationDepense = (d: Depense): Operation => ({ cle: `d-${d.id}`, date: d.date, libelle: d.libelle, montant: d.montant, depense: d });
+
+/** Prélèvements des frais fixes pendant une période. */
+export function prelevements(frais: FraisFixe[], p: Periode): Operation[] {
+  return frais.map((f) => ({ cle: `f-${f.id}-${p.debut}`, date: datePrelevement(f, p), libelle: f.nom, montant: f.montant, frais: f }));
+}
+
+/** Plus récente d'abord ; à date égale, la dernière dépense saisie d'abord. */
+export const plusRecenteDabord = (a: Operation, b: Operation) =>
+  b.date.localeCompare(a.date) || (b.depense?.id ?? 0) - (a.depense?.id ?? 0);
