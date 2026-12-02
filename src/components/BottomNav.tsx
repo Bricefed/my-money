@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { House, LayoutGrid, Plus, Receipt, type LucideIcon } from "lucide-react";
+import { clavierOuvert, useZoneVisible } from "./useZoneVisible";
 
 const ONGLETS: { href: string; label: string; Icone: LucideIcon }[] = [
   { href: "/", label: "Accueil", Icone: House },
@@ -13,6 +14,8 @@ const ONGLETS: { href: string; label: string; Icone: LucideIcon }[] = [
 
 export function BottomNav() {
   const pathname = usePathname();
+  // Clavier ouvert : la barre se cache, sinon iOS la fait flotter au milieu de l'écran.
+  if (clavierOuvert(useZoneVisible())) return null;
 
   return (
     <nav
