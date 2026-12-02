@@ -3,7 +3,6 @@ import { Inter } from "next/font/google";
 import { AppShell } from "@/components/AppShell";
 import { RegisterServiceWorker } from "@/components/RegisterServiceWorker";
 import { chemin } from "@/lib/chemin";
-import { SCRIPT_THEME } from "@/lib/theme";
 import "./globals.css";
 
 // La police est téléchargée une fois au build puis servie par l'app elle-même :
@@ -12,7 +11,7 @@ const inter = Inter({ subsets: ["latin"], variable: "--font-inter", display: "sw
 
 export const metadata: Metadata = {
   title: "My Money",
-  description: "Budget personnel par enveloppes. Tes données restent sur ton appareil.",
+  description: "Ce qu'il te reste jusqu'à la prochaine paye. Tes données restent sur ton appareil.",
   applicationName: "My Money",
   manifest: chemin("/manifest.webmanifest"),
   icons: {
@@ -32,18 +31,14 @@ export const viewport: Viewport = {
   initialScale: 1,
   viewportFit: "cover",
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f4f4f6" },
-    { media: "(prefers-color-scheme: dark)", color: "#0b0c10" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0b0b0d" },
   ],
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    // data-theme est posé avant l'affichage par le script ci-dessous (thème choisi dans Réglages).
-    <html lang="fr" className={inter.variable} suppressHydrationWarning>
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: SCRIPT_THEME }} />
-      </head>
+    <html lang="fr" className={inter.variable}>
       <body>
         <AppShell>{children}</AppShell>
         <RegisterServiceWorker />

@@ -1,96 +1,40 @@
 @import "tailwindcss";
 
-/* Thème issu des maquettes. Clair par défaut, sombre selon le système
-   ou forcé via <html data-theme="sombre|clair"> (réglage, étape 6). */
+/* Thème épuré : noir et blanc, un seul accent. Sombre selon le réglage du téléphone. */
 :root {
-  --bg: #f4f4f6;
-  --surface: #ffffff;
-  --surface2: #f3f3f6;
-  --key: #f1f1f4;
-  --fg: #0f1115;
-  --muted: #646873;
-  --line: #e7e7ec;
+  --bg: #ffffff;
+  --surface: #f5f5f7;
+  --fg: #0d0d10;
+  --muted: #6e6e76;
+  --faint: #b4b4bb;
+  --line: #ececef;
   --accent: #2f3cf4;
-  --accent-ink: #ffffff;
-  --accent-soft: #edeefe;
-  --ink: #0f1115;
-  --ink-text: #ffffff;
-  --ok: #16a34a;
-  --warn: #f59e0b;
-  --over: #ef4444;
-  --ok-text: #15803d;
-  --warn-text: #b45309;
-  --over-text: #dc2626;
-  --ok-soft: #e9f7ef;
-  --warn-soft: #fef4e2;
-  --over-soft: #fdeded;
-  --info-soft: #eef0ff;
-  --shadow: 0 1px 2px rgba(15, 17, 21, 0.04);
-  --scrim: rgba(15, 17, 21, 0.42);
+  --over: #d92d20;
+  --scrim: rgba(13, 13, 16, 0.4);
   color-scheme: light;
 }
 
-/* Le bloc sombre est répété deux fois (forcé / système) : le CSS ne sait pas les partager. */
-:root[data-theme="sombre"] {
-  --bg: #0b0c10;
-  --surface: #15171d;
-  --surface2: #1d2027;
-  --key: #22252d;
-  --fg: #f2f3f5;
-  --muted: #9ca1ad;
-  --line: #272a33;
-  --accent: #4f5bff;
-  --accent-soft: #1c2052;
-  --ink: #f2f3f5;
-  --ink-text: #0b0c10;
-  --ok: #22c55e;
-  --over: #f05252;
-  --ok-text: #4ade80;
-  --warn-text: #fbbf24;
-  --over-text: #f87171;
-  --ok-soft: #10261a;
-  --warn-soft: #2d2210;
-  --over-soft: #2e1515;
-  --info-soft: #1a1d3d;
-  --shadow: none;
-  --scrim: rgba(0, 0, 0, 0.62);
-  color-scheme: dark;
-}
-
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="clair"]) {
-    --bg: #0b0c10;
-    --surface: #15171d;
-    --surface2: #1d2027;
-    --key: #22252d;
-    --fg: #f2f3f5;
-    --muted: #9ca1ad;
-    --line: #272a33;
-    --accent: #4f5bff;
-    --accent-soft: #1c2052;
-    --ink: #f2f3f5;
-    --ink-text: #0b0c10;
-    --ok: #22c55e;
-    --over: #f05252;
-    --ok-text: #4ade80;
-    --warn-text: #fbbf24;
-    --over-text: #f87171;
-    --ok-soft: #10261a;
-    --warn-soft: #2d2210;
-    --over-soft: #2e1515;
-    --info-soft: #1a1d3d;
-    --shadow: none;
-    --scrim: rgba(0, 0, 0, 0.62);
+  :root {
+    --bg: #0b0b0d;
+    --surface: #17171b;
+    --fg: #f4f4f6;
+    --muted: #96969f;
+    --faint: #4a4a52;
+    --line: #232328;
+    --accent: #6b75ff;
+    --over: #f97066;
+    --scrim: rgba(0, 0, 0, 0.6);
     color-scheme: dark;
   }
 }
 
 @theme {
-  --animate-monte: monte 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
-  --animate-fondu: fondu 0.22s ease;
+  --animate-monte: monte 0.28s cubic-bezier(0.2, 0.8, 0.2, 1);
+  --animate-fondu: fondu 0.2s ease;
   @keyframes monte {
     from {
-      transform: translateY(60px);
+      transform: translateY(48px);
       opacity: 0;
     }
   }
@@ -105,27 +49,12 @@
   --font-sans: var(--font-inter), system-ui, sans-serif;
   --color-bg: var(--bg);
   --color-surface: var(--surface);
-  --color-surface2: var(--surface2);
-  --color-key: var(--key);
   --color-fg: var(--fg);
   --color-muted: var(--muted);
+  --color-faint: var(--faint);
   --color-line: var(--line);
   --color-accent: var(--accent);
-  --color-accent-ink: var(--accent-ink);
-  --color-accent-soft: var(--accent-soft);
-  --color-ink: var(--ink);
-  --color-ink-text: var(--ink-text);
-  --color-ok: var(--ok);
-  --color-warn: var(--warn);
   --color-over: var(--over);
-  --color-ok-text: var(--ok-text);
-  --color-warn-text: var(--warn-text);
-  --color-over-text: var(--over-text);
-  --color-ok-soft: var(--ok-soft);
-  --color-warn-soft: var(--warn-soft);
-  --color-over-soft: var(--over-soft);
-  --color-info-soft: var(--info-soft);
-  --shadow-card: var(--shadow);
 }
 
 html,
@@ -142,87 +71,57 @@ body {
   overscroll-behavior-y: none;
 }
 
-/* Intensité des fonds pâles colorés (bulles d'icônes) */
-:root {
-  --soft-pct: 10%;
-}
-:root[data-theme="sombre"] {
-  --soft-pct: 20%;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="clair"]) {
-    --soft-pct: 20%;
-  }
-}
-
-/* Bandes lumineuses décoratives du bloc hero */
-.hero::before,
-.hero::after {
-  content: "";
-  position: absolute;
-  top: -40%;
-  width: 46%;
-  height: 180%;
-  transform: rotate(28deg);
-  pointer-events: none;
-}
-.hero::before {
-  left: 44%;
-  background: linear-gradient(180deg, rgba(64, 140, 255, 0), rgba(64, 140, 255, 0.28));
-}
-.hero::after {
-  left: 72%;
-  background: linear-gradient(180deg, rgba(90, 190, 255, 0.3), rgba(90, 190, 255, 0));
-}
-.hero > * {
-  position: relative;
-}
-
-.glass {
-  background: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-}
-
 /* Chiffres alignés pour les montants */
 .num {
   font-variant-numeric: tabular-nums;
 }
 
-/* Composants de base : dans un « layer » pour que les classes Tailwind puissent les ajuster. */
 @layer components {
-  /* Carte standard des maquettes */
-  .card {
-    background: var(--surface);
-    border: 1px solid var(--line);
-    border-radius: 22px;
-    box-shadow: var(--shadow);
-  }
-
-  /* Champ de saisie des maquettes */
+  /* Champ de saisie : simple ligne grise, sans cadre */
   .champ {
     width: 100%;
-    min-width: 0; /* sinon un champ refuse de rétrécir dans une rangée flex */
-    min-height: 48px;
+    min-width: 0;
+    min-height: 52px;
     border-radius: 14px;
-    border: 1px solid var(--line);
     background: var(--surface);
     color: var(--fg);
-    padding: 0 14px;
-    font-size: 16px; /* 16 px minimum : évite le zoom automatique d'iOS */
+    padding: 0 16px;
+    font-size: 17px; /* 16 px minimum : évite le zoom automatique d'iOS */
     outline: none;
+    border: 1.5px solid transparent;
   }
   .champ:focus {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 3px var(--accent-soft);
+    border-color: var(--fg);
+  }
+  .champ::placeholder {
+    color: var(--faint);
   }
 
-}
+  /* Bouton principal noir (blanc en sombre) */
+  .bouton {
+    display: flex;
+    min-height: 54px;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 16px;
+    background: var(--fg);
+    color: var(--bg);
+    font-size: 16px;
+    font-weight: 600;
+    transition: transform 0.1s;
+  }
+  .bouton:active {
+    transform: scale(0.98);
+  }
+  .bouton:disabled {
+    opacity: 0.3;
+  }
 
-/* Bloc « hero » bleu nuit (reste à vivre, bilan, bienvenue) */
-.hero {
-  position: relative;
-  overflow: hidden;
-  border-radius: 24px;
-  color: #fff;
-  background: linear-gradient(125deg, #060a2c 0%, #0c1468 45%, #1a2ad0 100%);
+  /* Petit libellé au-dessus d'une valeur */
+  .etiquette {
+    font-size: 13px;
+    color: var(--muted);
+  }
 }

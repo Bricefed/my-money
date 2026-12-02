@@ -17,8 +17,7 @@
     "next": "16.4.6",
     "react": "19.3.0",
     "react-dom": "19.3.0",
-    "serwist": "9.5.13",
-    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
+    "serwist": "9.5.13"
   },
   "devDependencies": {
     "@serwist/build": "9.5.13",

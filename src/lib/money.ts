@@ -17,12 +17,6 @@ export function eurosCourt(centimes: Centimes): string {
   return centimes % 100 === 0 ? formatEurosRond.format(centimes / 100) : euros(centimes);
 }
 
-/** Avec signe : 1140 → « +11,40 € », −840 → « −8,40 € », 0 → « 0 € ». */
-export function eurosSigne(centimes: Centimes): string {
-  if (centimes === 0) return "0 €";
-  return `${centimes > 0 ? "+" : "−"}${eurosCourt(Math.abs(centimes))}`;
-}
-
 /** Montant en euros (nombre décimal, ex. 32.99) → centimes entiers (3299). */
 export function versCentimes(montantEuros: number): Centimes {
   return Math.round(montantEuros * 100);

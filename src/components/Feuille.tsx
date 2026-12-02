@@ -37,7 +37,7 @@ export function Feuille({
         role="dialog"
         aria-modal="true"
         aria-label={titre}
-        className="animate-monte relative mx-auto flex max-h-[92dvh] w-full max-w-md flex-col gap-3 overflow-y-auto rounded-t-[30px] bg-surface px-5 pt-2.5"
+        className="animate-monte relative mx-auto flex max-h-[92dvh] w-full max-w-md flex-col gap-3 overflow-y-auto rounded-t-[28px] bg-bg px-5 pt-2.5"
         style={{ paddingBottom: "max(env(safe-area-inset-bottom), 20px)" }}
       >
         <div aria-hidden="true" className="h-[5px] w-10 flex-none self-center rounded-full bg-line" />
@@ -47,7 +47,7 @@ export function Feuille({
             type="button"
             onClick={onFermer}
             aria-label="Fermer"
-            className="flex h-[38px] w-[38px] items-center justify-center rounded-full border border-line bg-surface active:scale-95"
+            className="flex h-[38px] w-[38px] items-center justify-center rounded-full bg-surface active:scale-95"
           >
             <X size={18} aria-hidden="true" />
           </button>
@@ -55,29 +55,5 @@ export function Feuille({
         {children}
       </div>
     </div>
-  );
-}
-
-/** Puce de choix d'enveloppe (sélectionnée = fond foncé). */
-export function Puce({
-  active,
-  onClick,
-  children,
-}: {
-  active: boolean;
-  onClick: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <button
-      type="button"
-      aria-pressed={active}
-      onClick={onClick}
-      className={`inline-flex min-h-10 flex-none items-center gap-1.5 rounded-full border px-4 text-sm whitespace-nowrap transition-transform active:scale-[.97] ${
-        active ? "border-ink bg-ink font-semibold text-ink-text" : "border-line bg-surface font-medium"
-      }`}
-    >
-      {children}
-    </button>
   );
 }
